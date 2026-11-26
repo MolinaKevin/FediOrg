@@ -1,0 +1,17 @@
+{
+  "@context": ["https://schema.org", {"fediorg": "https://fedi.org/ns#"}],
+  "@id": "https://profiles.example.org/business/cedar-bakery",
+  "@type": "Bakery",
+  "name": "Cedar Street Bakery",
+  "description": "A fictional neighbourhood bakery.",
+  "telephone": "+49-30-555-0101",
+  "email": "contact@cedar-bakery.example",
+  "url": "https://cedar-bakery.example",
+  "address": {"@type": "PostalAddress", "streetAddress": "12 Cedar Street", "addressLocality": "Exampletown", "postalCode": "10115", "addressCountry": "DE"},
+  "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "18:00"}],
+  "fediorg:authority": "https://profiles.example.org",
+  "fediorg:authorityGeneration": 1,
+  "fediorg:version": 8,
+  "fediorg:visibility": "public",
+  "fediorg:proposedExtensionNotice": "All fediorg:* terms are preliminary proposed extensions, not implemented protocol terms."
+}

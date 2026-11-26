@@ -1,0 +1,16 @@
+{
+  "@context": ["https://schema.org", {"fediorg": "https://fedi.org/ns#"}],
+  "@id": "https://profiles.example.org/person/morgan-lee",
+  "@type": "Person",
+  "name": "Morgan Lee",
+  "jobTitle": "Independent bicycle mechanic",
+  "description": "A fictional self-employed bicycle repair professional.",
+  "email": "morgan@wheelwork.example",
+  "url": "https://wheelwork.example",
+  "knowsAbout": ["Bicycle repair", "Wheel building"],
+  "fediorg:authority": "https://profiles.example.org",
+  "fediorg:authorityGeneration": 1,
+  "fediorg:version": 2,
+  "fediorg:visibility": "public",
+  "fediorg:proposedExtensionNotice": "All fediorg:* terms are preliminary proposed extensions, not implemented protocol terms."
+}
