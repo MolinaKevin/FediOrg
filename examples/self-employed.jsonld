@@ -1,16 +1,14 @@
 {
-  "@context": ["https://schema.org", {"fediorg": "https://fedi.org/ns#"}],
-  "@id": "https://profiles.example.org/person/morgan-lee",
+  "@context": ["../context/fediorg-context.jsonld", "https://schema.org"],
+  "@id": "urn:uuid:4c542656-1c71-4e4f-ae1c-742296fedf68",
   "@type": "Person",
+  "schemaVersion": "0.1-draft",
+  "documentVersion": 2,
   "name": "Morgan Lee",
   "jobTitle": "Independent bicycle mechanic",
-  "description": "A fictional self-employed bicycle repair professional.",
+  "description": "Fictional self-employed bicycle repair professional.",
   "email": "morgan@wheelwork.example",
   "url": "https://wheelwork.example",
   "knowsAbout": ["Bicycle repair", "Wheel building"],
-  "fediorg:authority": "https://profiles.example.org",
-  "fediorg:authorityGeneration": 1,
-  "fediorg:version": 2,
-  "fediorg:visibility": "public",
-  "fediorg:proposedExtensionNotice": "All fediorg:* terms are preliminary proposed extensions, not implemented protocol terms."
+  "metadata": {"draftNotice": "Illustrative draft; not a stable standard."}
 }

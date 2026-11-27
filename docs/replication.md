@@ -1,11 +1,9 @@
-# Replication
+# Federation and replication
 
-FediOrg proposes replication and synchronization of public profile data between independent servers. The transport and cryptographic formats are pending selection.
+Public profiles replicate asynchronously between independent servers over HTTP. A replica fetches the responsible server's public document and authority history using ETag-based conditional requests (`If-None-Match` / `If-Match`) and retains its observed ETag and freshness information. The concrete endpoints and media types are drafts.
 
-## Proposed integrity rules
+Replicas preserve available public documents, authority history, and previously trusted public instance keys needed to verify later records. They do not replicate private administrative contacts, OAuth credentials, or contact-verification evidence. A replica may serve its available public copy, including freshness status, during an outage; this is neither a promise of availability nor authority to accept writes.
 
-Each authoritative update should carry a digital signature, a monotonic version, and an authority generation. The generation changes on a valid authority transfer, allowing receivers to reject later-looking updates from a revoked authority. Concurrent writes should use conditional requests such as `ETag` / `If-Match` defined by [HTTP Semantics (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110), or an equivalent optimistic-concurrency mechanism.
+Available public profiles should remain exportable. Recovery of profile data from a replica, recovery of administrative access, and recovery of authority over the original UUID are distinct. Importing an export does not authorize a server to claim that UUID.
 
-Replicas should expose their version, authority generation, and observation time so consumers can identify stale data. A replica may provide a readable public copy during an interruption of the responsible server, but cannot accept authoritative writes merely because the responsible server is unavailable.
-
-Known replica references should be stored independently of any single replica where possible. Discovering replicas that were never recorded remains an open question.
+Known replicas can synchronize after connectivity returns. This draft makes no guarantee of lossless replication, fixed replica count, or exclusive writes during partitions.

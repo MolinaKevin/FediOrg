@@ -1,14 +1,13 @@
 # Non-goals
 
-The initial FediOrg effort does not aim to provide:
+The initial effort does not provide:
 
-- a global directory or global search engine;
-- reviews or ratings;
-- first-party mobile applications;
-- advertising, payments, or monetization;
-- automated legal verification;
-- automatic failover;
-- automated integrations with Google, Apple, or OpenStreetMap;
-- a new distributed-consensus algorithm.
+- a central registry, central authority, global identity resolver, global directory, or search engine;
+- mandatory AT Protocol/PDS infrastructure, any particular database, blockchain, Raft, etcd, quorum, leases, or synchronized clocks;
+- organization- or individual-managed private cryptographic keys;
+- legal identity verification or protection from malicious server operators;
+- guaranteed permanent availability, automatic recovery, lossless replication, or exclusive write authority during partitions;
+- mandatory successor servers or a fixed number of instances;
+- reviews, ratings, advertising, payments, mobile applications, or automatic platform integrations.
 
-These exclusions keep the conceptual MVP focused on portable profiles, delegated editing, replication, and controlled authority transfer. They may be reconsidered only through an open, separately scoped proposal.
+The initial prototype does not implement the full protocol. Automatic emergency takeover is experimental and follows core acceptance only.

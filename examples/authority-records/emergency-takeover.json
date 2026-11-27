@@ -1,0 +1,11 @@
+{
+  "draftNotice": "Experimental illustrative FediOrg draft authority record; not a stable protocol message or validated takeover mechanism.",
+  "recordType": "experimental-emergency-takeover",
+  "profileUuid": "bf798f59-c509-4cf8-8cc9-44f9764e33a1",
+  "authorityEpoch": 3,
+  "responsibleServer": {"id": "https://successor.example", "publicKeyId": "successor-2026-01"},
+  "predecessorAuthority": {"epoch": 2, "recordId": "urn:uuid:20202020-2020-4020-8020-202020202020", "responsibleServer": "https://destination.example"},
+  "authorizedByPriorSuccessorConfiguration": {"priority": 1, "verification": "draft-private-contact-confirmation"},
+  "signatures": [{"serverId": "https://successor.example", "keyId": "successor-2026-01", "value": "draft-signature"}],
+  "limitations": ["May conflict during partitions.", "Requires verification against previously trusted keys and configuration."]
+}

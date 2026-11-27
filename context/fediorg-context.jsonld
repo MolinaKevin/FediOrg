@@ -1,0 +1,9 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "schemaVersion": "https://fediorg.example/ns#schemaVersion",
+    "documentVersion": "https://fediorg.example/ns#documentVersion",
+    "metadata": "https://fediorg.example/ns#metadata"
+  },
+  "draftNotice": "FediOrg draft context; namespace and terms are not stable."
+}

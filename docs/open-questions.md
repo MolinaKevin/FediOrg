@@ -1,14 +1,13 @@
-# Open questions
+# Open technical questions
 
-The following questions require research, public discussion, and possibly small experiments before a final specification can be proposed:
+1. How should a server instance key obtain initial trust without a central authority?
+2. How should instance-key rotation and key loss be recorded and recovered?
+3. Which HTTP discovery and authority-history endpoints are sufficient without creating a global resolver?
+4. What OAuth profile, scopes, consent flow, and authorization-server discovery best fit external editing?
+5. How should interrupted cooperative transfers, stale backups, and incomplete destination activation recover safely?
+6. What retention period and confirmation semantics are appropriate for deleted data and conflicting historical versions?
+7. Can manual and automatic emergency takeover converge reliably enough in the planned partition simulations?
+8. How should successor priorities remain stable when a concurrent successor-configuration change is excluded from takeover scope?
+9. What account-recovery process is safe at an available responsible server without confusing it with authority recovery?
 
-1. Which underlying architecture best meets the MVP constraints: a composed profile of existing standards, ActivityPub, NGSI-LD, AT Protocol components, or another approach?
-2. Which identity mechanism preserves portability without imposing unacceptable domain, registry, or service dependencies?
-3. How can authority transfers be coordinated safely and auditable across replicas?
-4. How can split brain and simultaneous authorities be prevented or deterministically resolved?
-5. What protections are meaningful when the responsible server is compromised?
-6. How should recovery keys be held, rotated, and recovered without concentrating power in a custodian?
-7. How can unknown replicas be discovered or invalidated without building a global tracker?
-8. Is the outlined MVP technically and socially feasible within 520 development hours?
-
-Answers should be recorded with evidence, implementation cost, threat-model consequences, and reversibility.
+Answers require evidence, simulation or prototype results, privacy/security impact, and an explicit statement of remaining limitations.

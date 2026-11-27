@@ -1,23 +1,18 @@
 # Contributing
 
-FediOrg is currently a public technical exploration. Contributions should improve clarity, test assumptions, and help select existing Open Source standards before new mechanisms are designed.
+FediOrg is a public, draft specification effort. Contributions should improve clarity, test assumptions, and distinguish implemented evidence from proposals.
 
-## Discuss first
+## Before proposing a change
 
-Use GitHub Issues for technical questions, architecture alternatives, threat-model concerns, and evidence from existing implementations. Explain the problem, assumptions, relevant standards, interoperability impact, and any privacy or security trade-offs. Discussion is welcome before a complete proposal exists.
+Open an issue for material specification or architecture changes. Describe the problem, affected documents and examples, alternatives, interoperability and privacy/security effects, primary sources where relevant, and whether the change is core or experimental. Do not present a draft as a deployed protocol or guaranteed property.
 
-## Propose specification changes
+## Pull requests
 
-Open an issue before making a material change to a document. A proposal should distinguish established requirements from an unvalidated technical option, link to primary technical sources, name alternatives considered, and state migration or compatibility implications. Then submit a focused pull request that links to that issue.
+- Keep changes focused and use English.
+- Preserve the document-first format: federation must not become a prerequisite for creating or exchanging a profile document.
+- Update examples and the JSON Schema/context when a profile-model change requires it.
+- Keep examples fictitious and do not commit personal or private administrative data.
+- Use relative links and check them before submitting.
+- Do not add mandatory central services, organization-managed cryptographic keys, consensus/quorum mechanisms, or clock-based leases without an explicitly approved specification decision.
 
-## Issues and pull requests
-
-- Keep one concern per issue or pull request where practical.
-- Do not present conceptual text as an implemented feature or interoperability result.
-- Use relative links when referring to repository documents.
-- Add or update examples when a data-model proposal changes.
-- Keep fictitious data in examples and avoid personal data.
-
-## Open decisions
-
-Decisions are made openly in issues and pull requests. Maintainers will record the rationale, unresolved objections, and whether an outcome is provisional. Consensus is preferred; when it is not reached, a documented maintainer decision may select a reversible experiment. Major choices remain subject to review as evidence and implementations evolve.
+Maintainers record rationale and unresolved objections in the relevant issue. Decisions remain provisional until the specification says otherwise.

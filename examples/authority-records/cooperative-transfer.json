@@ -1,0 +1,11 @@
+{
+  "draftNotice": "Illustrative FediOrg draft authority record; not a stable protocol message.",
+  "recordType": "cooperative-transfer",
+  "profileUuid": "bf798f59-c509-4cf8-8cc9-44f9764e33a1",
+  "authorityEpoch": 2,
+  "responsibleServer": {"id": "https://destination.example", "publicKeyId": "destination-2026-01"},
+  "predecessorAuthority": {"epoch": 1, "recordId": "urn:uuid:10101010-1010-4010-8010-101010101010", "responsibleServer": "https://origin.example"},
+  "successors": [{"serverId": "https://successor.example", "priority": 1, "consenting": true}],
+  "forwardingReference": "https://destination.example/profiles/bf798f59-c509-4cf8-8cc9-44f9764e33a1",
+  "signatures": [{"serverId": "https://origin.example", "keyId": "origin-2026-01", "value": "draft-signature"}, {"serverId": "https://destination.example", "keyId": "destination-2026-01", "value": "draft-signature"}]
+}

@@ -1,16 +1,13 @@
 {
-  "@context": ["https://schema.org", {"fediorg": "https://fedi.org/ns#"}],
-  "@id": "https://profiles.example.org/association/green-river",
+  "@context": ["../context/fediorg-context.jsonld", "https://schema.org"],
+  "@id": "urn:uuid:bf798f59-c509-4cf8-8cc9-44f9764e33a1",
   "@type": "Organization",
+  "schemaVersion": "0.1-draft",
+  "documentVersion": 3,
   "name": "Green River Neighbourhood Association",
-  "description": "A fictional volunteer association for the Green River district.",
+  "description": "Fictional volunteer association for the Green River district.",
   "email": "hello@green-river.example",
   "url": "https://green-river.example",
   "sameAs": ["https://social.example/@greenriver"],
-  "fediorg:authority": "https://profiles.example.org",
-  "fediorg:authorityGeneration": 1,
-  "fediorg:version": 3,
-  "fediorg:replica": ["https://replica.example.net/profiles/green-river"],
-  "fediorg:visibility": "public",
-  "fediorg:proposedExtensionNotice": "All fediorg:* terms are preliminary proposed extensions, not implemented protocol terms."
+  "metadata": {"draftNotice": "Illustrative draft; not a stable standard."}
 }

@@ -1,13 +1,9 @@
-# Security
+# Security considerations
 
-This preliminary threat model considers malicious servers, unauthorized modifications, impersonation of organizations, compromised responsible servers, stolen or lost keys, malicious custodians, split brain (simultaneous authorities), and stale replicas.
+This draft addresses unauthorized profile edits, stale writes, erroneous transfers, lost availability, stale backups, and partitioned networks. It does not claim a validated authority protocol.
 
-## Proposed mitigations to validate
+Controls under consideration are OAuth scope and revocation, conditional HTTP writes, server-instance signatures on authority records, verified private-contact confirmation, replicated authority history, and retention of conflicting public versions for review. Implementations must reject authority records that fail verification or are unauthorized under the prior valid configuration, even if their epoch is higher.
 
-Signed updates, authority generations, conditional writes, narrowly scoped revocable authorization, signed succession policies, and independent recovery custodians are candidate controls. A transfer must revoke prior authority and be independently verifiable. Recovery after an attack should rotate keys, publish a signed transition, notify replicas, and preserve enough evidence for clients to reject revoked authorities.
+Emergency takeover can create simultaneous apparent authorities during a partition. Higher valid epochs and deterministic equal-epoch tie-breaking are convergence rules, not a guarantee that two servers never accept conflicting writes. Operators must document stale-data and data-loss risks.
 
-Operational profile editing must remain separate from control of the identifier, authority, and recovery policy. This limits a compromised editor token but does not eliminate harm from a compromised authoritative server.
-
-## Limits
-
-No current design eliminates endpoint compromise, coercion, legal disputes, client implementation flaws, or a coordinated quorum of malicious custodians. Network partitions can still create conflicting views; preventing and resolving split brain is an open architectural issue. Security claims require implementation, review, and testing before they can be made.
+Private administrative data must not move with replicas. OAuth credentials must not cross domains during transfer. Security claims require prototype implementation, review, and tests.

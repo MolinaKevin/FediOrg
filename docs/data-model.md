@@ -1,25 +1,19 @@
 # Data model
 
-## Semantic baseline
+## Draft portable profile document
 
-FediOrg proposes [Schema.org](https://schema.org/) as the primary descriptive vocabulary and [JSON-LD 1.1](https://www.w3.org/TR/json-ld11/) as a compatible representation. The baseline covers contact points, addresses and locations, opening hours, descriptions, services, and external links.
+The provisional format is JSON-LD based on Schema.org and is constrained by the draft [JSON Schema](../schema/profile.schema.json) and [context](../context/fediorg-context.jsonld). A profile document contains:
 
-Profiles should distinguish an `Organization`, a self-employed `Person`, and a physical `Place` or `LocalBusiness`; a legal organization may operate several establishments. This prevents a location from being mistaken for its operator.
+- a UUID profile identifier, document version, and schema version;
+- an organization type, name, and description;
+- public contact information, websites, and other public links;
+- location and opening hours where applicable; and
+- extensible public metadata.
 
-Persistent identifiers are a requirement, but their syntax and resolution method are not yet chosen. See [identity](identity.md).
-
-## Proposed FediOrg metadata
-
-The following concepts are needed but are not Schema.org terms and are therefore proposed extensions, prefixed `fediorg:` in preliminary examples:
-
-- current write authority and authority generation;
-- monotonic profile version and signed update metadata;
-- known replica references and their observed freshness;
-- signed succession/recovery policy;
-- visibility classification and administrative metadata.
-
-The namespace, JSON-LD context, cardinalities, and cryptographic representation are pending specification work. [Examples](../examples/) are illustrative only.
+`documentVersion` is an optimistic-concurrency revision of the content document. `authorityEpoch` belongs to the authority history and changes only on a valid authority transition; it is not a substitute for a document revision. UUIDs are identifiers, not evidence of legal identity.
 
 ## Public and private data
 
-Public profile data is intended for discovery and replication. Administrative data—operator contacts, authorization grants, recovery materials, audit details, and private legal records—must be separate and must not be assumed publicly replicable. Implementations must expose only the fields selected for publication and account for the privacy constraints in [privacy](privacy.md).
+Only public profile fields are represented in the portable document and replicated by default. Private administrative contacts, contact-verification evidence, OAuth grants/tokens, account-recovery data, and server operational records are separate and must not be replicated as profile data. The examples are fictitious drafts.
+
+The `metadata` object is deliberately extensible. Implementations should namespace extensions and must not reinterpret unknown data as authority or authentication proof.

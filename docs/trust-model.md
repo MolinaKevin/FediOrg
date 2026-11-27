@@ -1,13 +1,7 @@
-# Trust model
+# Trust and security model
 
-## Proposed succession policy
+FediOrg separates server authenticity from legal organizational identity. A verified instance key and authority record establish that a recognized server made a protocol statement; they do not prove legal representation of an organization. Malicious server operators and legal identity verification are outside the initial threat model.
 
-Each profile may publish a signed, replicated ordered list of authorized successor servers. This policy is a proposal, not a deployed mechanism. It should be controlled by the profile's legitimate responsible parties and include its version and authorization generation.
+Server software manages instance keys and signs authority records. Trust in a key comes from prior trusted state or an unresolved initial-trust procedure, never only from the key appearing inside a new record. Replicas retain previously trusted public keys to verify history. Key rotation and key loss are unresolved.
 
-Recovery keys should be held by independent custodians. A policy could require a signature quorum—for example, two out of three custodians—to approve a controlled authority transfer. The transfer must create a signed record, activate one new authority, and revoke the prior authority for subsequent updates.
-
-A server outage must never activate succession automatically. This avoids treating an availability incident as proof that authority should move.
-
-## Institutional trust
-
-Cryptographic identifiers alone do not establish that a keyholder represents an institution. FediOrg may support signed attestations from suitable issuers, but issuer selection, verification rules, legal effect, and revocation semantics are not specified. Operators retain local trust policies: they may accept, limit, or defederate other servers based on security, legal, or operational criteria.
+The core security boundaries are private-contact verification for cooperative transfer, OAuth scopes for edits, ETag conditional writes, and a persistent old-server write stop. Network partitions, stale backups, compromised servers, and implementation flaws remain risks. Emergency takeover is experimental and does not guarantee exclusive authority or lossless recovery.

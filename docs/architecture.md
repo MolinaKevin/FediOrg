@@ -1,26 +1,17 @@
 # Architecture
 
-## Design direction
+## Draft design
 
-FediOrg proposes a language-independent federated architecture. A profile has one server with current **write authority** at a time; multiple other servers may keep local read replicas. Standardized interfaces should allow independent implementations rather than require one codebase.
+FediOrg is a storage- and programming-language-independent, document-first specification. Its portable public profile format uses JSON-LD based on Schema.org and JSON Schema validation. An application may implement only this format; federation is optional.
 
-Synchronization is a required design concern, but its wire protocol is **not yet selected**. A replica can serve known public data during an interruption at the responsible server, subject to freshness information. Replication never grants write authority.
+A hosted profile has exactly one **responsible server** for an authority epoch and may have any number of **replica servers**. A **client application** reads profiles and, when authorized, edits through the responsible server. These roles must remain distinct: a replica is not automatically a successor, and a client never gains server authority.
 
-## Roles to keep separate
+The profile UUID is stable across cooperative transfers. It identifies the profile record, not the legal identity or representation of an organization. FediOrg has no central registry, central authority, or global identity resolver.
 
-The design separates:
+## Boundaries
 
-- **Hosting**: where a copy is stored or served.
-- **Profile ownership/control**: the organization or person entitled to govern the profile.
-- **Write authority**: the server currently allowed to publish a new authoritative version.
-- **Recovery authority**: people or custodians able to authorize a transfer under a signed policy.
+Servers manage their own instance signing keys. Organizations and individuals do not need personal cryptographic keys or dedicated infrastructure. Standalone documents require no signature merely to be created, edited, imported, or exported.
 
-These roles may coincide in a small deployment but must not be conflated by the protocol.
+The design does not mandate a database, AT Protocol/PDS infrastructure, blockchain, Raft, etcd, quorum, leases, or synchronized clocks. It also does not promise exclusive write authority during a network partition.
 
-## Proposed minimum interfaces
-
-Pending validation, interoperable implementations may need interfaces for public profile retrieval, capability/discovery metadata, authenticated edits, replica synchronization, and signed authority-transition records. Their media types, endpoints, and trust semantics are open questions. See [identity](identity.md), [authorization](authorization.md), and [replication](replication.md).
-
-## Non-binding design constraints
-
-The architecture should reuse existing Web and Open Source standards where they meet the need, preserve a stable profile identifier across a hosting change, and avoid requiring global consensus. It is not a final protocol specification.
+See [data model](data-model.md), [replication](replication.md), [authorization](authorization.md), and [authority records](authority.md).

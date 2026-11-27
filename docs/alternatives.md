@@ -1,18 +1,18 @@
-# Alternatives and reuse
+# Alternatives and prior art
 
-FediOrg should not assume it needs a new protocol. The MVP research must compare and reuse existing technologies where possible.
+This comparison is a research map, not an interoperability, maturity, or suitability claim. Entries marked **investigate** require primary-source review during the funding period.
 
-| Candidate | Reusable value | Limitation for this problem |
+| Approach | Existing contribution | FediOrg's proposed contribution / question |
 | --- | --- | --- |
-| Google Business Profile | Familiar business-profile workflow | Centralized service and platform dependency. |
-| OpenStreetMap | Open geographic data and community governance | Not a profile authority, recovery, or delegated-editing protocol. |
-| Wikidata | Open linked identifiers and statements | Community-curated knowledge base, not organization-controlled profile hosting. |
-| Schema.org on a site's own pages | Established semantic vocabulary and search consumption | Does not define portable authority, synchronization, or authorization. |
-| [ActivityPub](https://www.w3.org/TR/activitypub/) | Federated client/server and server/server model | Optimized for social activity delivery; authority transfer and profile replication need analysis. |
-| [NGSI-LD](https://www.etsi.org/deliver/etsi_gs/CIM/001_099/009/01.08.01_60/gs_CIM009v010801p.pdf) | Linked-data context information APIs | Scope and deployment complexity may not fit a small organization-profile MVP. |
-| [AT Protocol](https://atproto.com/specs/) | Portable identity, repositories, OAuth work | Ecosystem and method-specific assumptions require careful evaluation. |
-| [Certified](https://certified.earth/) | Potential model for shared administration of institutional accounts | Must be assessed for governance fit, maturity, and interoperability. |
-| [Open Referral](https://openreferral.org/) | Human-service directory vocabulary and exchange practice | Domain-specific and not a general authority/replication solution. |
-| OBR and DeDi | Relevant European interoperability initiatives to investigate | Exact specifications, maturity, licensing, and reuse suitability need evidence-based review. |
+| Google Business Profile | Centralized business-profile management. | Portable, provider-independent public documents; no claim of integration. |
+| OpenStreetMap | Open, collaborative geographic data. | Organization-controlled portable profiles and administration are a different scope. |
+| Wikidata | Community-curated linked data and identifiers. | Not a hosted, organization-administered profile authority system. |
+| Schema.org | Widely used descriptive vocabulary. | Reuse it as the JSON-LD vocabulary; it does not itself define replication or authority transfer. |
+| Open Business Record | **Investigate** its format, governance, licensing, and interoperability. | Determine whether it can be reused for business data rather than duplicate it. |
+| Human Services Data Specification (HSDS) | Structured human-services data exchange. | **Investigate** reuse for service-oriented fields; it is not assumed to solve general authority transfer. |
+| ActivityPub account migration | Federated account-migration mechanisms in a social-protocol context. | **Investigate** transferable lessons; FediOrg is not adopting ActivityPub by default. |
+| Hubzilla nomadic identities | Portable/nomadic identity concepts. | **Investigate** operational and trust assumptions before comparison. |
+| did:webvh | Versioned web-based DID approach. | **Investigate** whether its resolver, key, and hosting assumptions conflict with the no-global-resolver/no-personal-key goals. |
+| AT Protocol | Repository, identity, and OAuth ecosystem. | No mandatory adoption of AT Protocol or PDS; evaluate only reusable ideas and dependencies. |
 
-This table is an initial research map, not a compatibility claim or endorsement. Research should document the functionality already provided, dependencies introduced, gaps remaining, and reuse path before designing new components.
+FediOrg's distinct proposal is a standalone, UUID-based public profile document plus optional HTTP replication, OAuth editing, cooperative server transfer, and explicitly experimental successor takeover without a central authority.

@@ -1,11 +1,7 @@
 # Privacy
 
-FediOrg must be designed with the GDPR principles of purpose limitation, data minimization, accuracy, storage limitation, integrity, and accountability in mind. This document is not legal advice.
+FediOrg separates public profile data from private administrative contact information. Each participating successor verifies the private contact channel independently; that contact information and its verification evidence must not be replicated between servers. This document is technical guidance, not legal advice.
 
-Only data necessary for a declared public profile purpose should be published. Personal data must be minimized, and administrative/private data must remain separate from replicated public data. Operators remain responsible for their own lawful processing, transparency information, access controls, and applicable controller/processor roles.
+The specification must define confirmed deletion propagation, bounded replica retention, and treatment of conflicting versions that include deleted data. Compliant replicas should confirm withdrawal/deletion handling, while retained conflicting copies must be restricted or deleted according to the applicable retention rules. Offline, non-compliant, or independently archived copies cannot be erased by protocol.
 
-## Correction and deletion
-
-The protocol should support federated rectification and deletion requests, including tombstones or signed withdrawal notices where appropriate. Retention of version history must be limited; public immutable histories of personal data should be avoided. A deletion design should reduce reappearance from compliant replicas through versioning and withdrawal propagation.
-
-It cannot guarantee deletion from malicious, offline, or independently archived servers. This residual risk must be communicated honestly and should influence which personal data is ever published.
+OAuth authorization data, account-recovery evidence, instance-key material, and authority-verification state require separate access controls and minimization. Users should be able to recover an account at an available responsible server under its recovery policy; this does not automatically recover authority over an unavailable original server or UUID.

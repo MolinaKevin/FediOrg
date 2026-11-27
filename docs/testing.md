@@ -1,17 +1,16 @@
-# Testing approach
+# Testing strategy
 
-No tests have been run because no implementation exists. A reference implementation should publish reproducible acceptance evidence for at least the following scenarios.
+No functional prototype exists, so no protocol validation has been performed. The reference implementation should publish fixtures, topology, commands, expected and observed results, and limitations for these draft acceptance scenarios.
 
-| Scenario | Acceptance criterion |
+| Scenario | Draft acceptance evidence |
 | --- | --- |
-| Two separate instances | A profile created on one instance can be retrieved and verified on the other using documented interfaces. |
-| Authorized external edit | A platform with a valid scoped grant updates only its permitted profile fields. |
-| Unauthorized edit | Missing, expired, revoked, or insufficient authorization is rejected without state change. |
-| Synchronization | A public authoritative update reaches a replica and preserves its version and signature metadata. |
-| Concurrent writes | A stale conditional write is rejected or explicitly resolved without silent overwrite. |
-| Responsible-server outage | A replica remains readable with visible freshness status and does not gain write authority. |
-| Authorized transfer | Required recovery authorization produces one valid new authority generation. |
-| Identity continuity | The stable profile identifier resolves to the new authority after transfer. |
-| Revoked authority | A post-transfer update signed by the previous authority is rejected. |
+| Portable document | The schema validates association, small-business, and self-employed examples; the editor imports and exports them without a backend. |
+| Replication | Independent instances synchronize a public document asynchronously with ETags and expose freshness. |
+| External edit | One OAuth test client may change only authorized fields; stale `If-Match` writes fail. |
+| Cooperative transfer | Authenticated request, independently verified private contact, both instance signatures, old-server write stop, higher epoch, forwarding reference, and UUID continuity are observed. |
+| Post-transfer access | External clients obtain new OAuth authorization; no token or authenticated request crosses domains. |
+| Data recovery | An available replica exports a public document without thereby claiming original UUID authority. |
+| Partition simulation | Experimental instances test recovery, simultaneous takeover, higher-epoch precedence, deterministic equal-epoch outcomes, and convergence after reconnection. |
+| Privacy | Deletion propagation, bounded retention, and conflicting deleted-data versions are exercised and documented. |
 
-Each scenario should state fixtures, topology, commands, expected results, observed results, and limitations. Passing these tests would validate only those scenarios, not general security or production readiness.
+The partition simulation is the Month-2 Go/No-Go input. Passing a scenario is not a general security, legal-identity, availability, or production-readiness claim.

@@ -1,11 +1,7 @@
 # Authorization
 
-External platforms should be able to edit a profile only through explicit, profile-specific, revocable authorization. [OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) is the baseline family to evaluate; the final OAuth profile, grants, sender constraints, and discovery mechanism are undecided.
+External modifications are made through OAuth at the current responsible server. The initial prototype tests this with one external test client. Grants must be profile-specific, scope-limited, revocable, and evaluated by that server; a grant may permit an editorial field update without permitting authority or successor-configuration changes.
 
-## Proposed boundaries
+Conditional writes use the document ETag (`If-Match`) so a stale client update is rejected instead of silently overwriting a newer revision. OAuth authorization boundaries, discovery metadata, token lifetime, and scopes are draft specification work.
 
-An authorization server should be discoverable from the profile's authority metadata. Grants should identify the profile and narrowly scoped operations, such as updating opening hours but not changing recovery policy. Users must be able to revoke grants.
-
-Ordinary editorial permissions are distinct from critical operations: changing current authority, succession policy, recovery custodians, or legal identity attestations requires stronger, separately designed authorization.
-
-The OAuth model used by [AT Protocol](https://atproto.com/specs/oauth) is a candidate for evaluation, not an adopted dependency. A transfer of authority must require authorization discovery and grants to be renewed or re-established; old credentials must not silently control the new authority.
+During a transfer, external applications discover the destination server and obtain fresh authorization there. OAuth tokens must never be transferred to another server, and neither authenticated write requests nor credentials may be automatically forwarded to a different domain.
